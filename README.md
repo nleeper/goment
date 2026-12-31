@@ -378,8 +378,18 @@ g.SetISOWeekYear(2018)
 ```
 
 ### Manipulate
+Both `Add` and `Subtract` leave the time unchanged if you pass an `int32` or `int64` as the amount. For amounts read from a string, use `strconv.Atoi` to get an `int`. `strconv.ParseInt` returns an `int64`.
+
+```go
+minutes, err := strconv.Atoi("15")
+if err != nil {
+	log.Fatal(err)
+}
+g.Subtract(minutes, "m")
+```
+
 #### Add
-Add mutates the Goment object by adding time. The first argument can either be a time.Duration, or an integer representing the number of the unit to add. The second argument should be a unit.
+Add mutates the Goment object by adding time. Pass an `int` and a unit string, or a single `time.Duration`.
 
 ##### Supported units
 * y, year, years
@@ -394,10 +404,11 @@ Add mutates the Goment object by adding time. The first argument can either be a
 * ns, nanosecond, nanoseconds
 
 ```
-g.Add(1, 'days')
+g.Add(1, "days")
+g.Add(15 * time.Minute)
 ```
 #### Subtract
-Subtract mutates the Goment object by subtracting time. The first argument can either be a time.Duration, or an integer representing the number of the unit to add. The second argument should be a unit.
+Subtract mutates the Goment object by subtracting time. Pass an `int` and a unit string, or a single `time.Duration`.
 
 ##### Supported units
 * y, year, years
@@ -412,7 +423,8 @@ Subtract mutates the Goment object by subtracting time. The first argument can e
 * ns, nanosecond, nanoseconds
 
 ```
-g.Subtract(5, 'hours')
+g.Subtract(5, "hours")
+g.Subtract(15 * time.Minute)
 ```
 #### StartOf
 StartOf mutates the Goment object by setting it to the start of a unit of time.
